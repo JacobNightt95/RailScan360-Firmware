@@ -1,0 +1,55 @@
+#this line of code imports the library to allow the ability to control GPIO pins on the raspberry pi
+import RPi.GPIO as GPIO
+# IMPORTANT NOTE the reason the import is showing an error is because the library is only on the raspberry pi and not on standard computers
+
+# this line will import the python library PySerial which allows pythong to communicate with devices over serial connections which for our case will be the UART pins
+import serial
+# IMPORTANT NOTE the error on line 6 is doe the same reason addressed on line 3
+
+#this line establishes how we want to define the pins this method will allow us to refer to the actual GPIO numbers on the processor within the Pi
+GPIO.setmode(GPIO.BCM)
+
+#this line opens a serial communication connection. '/dev/serial0' is the serial port on the Pi and 115200 is the baud rate or communication speed moving at 115200 bits per second
+ser = serial.Serial('/dev/serial0', 115200)
+#IMPORTANT NOTE We need to also set the baud rate on the RP2040 to 115200 as well in order to correctly interpret the serial data.
+
+#defining each area from the schematic with a variable number to represent the pin they will be connected to.
+
+#UART communication
+UART_TX = 14
+UART_RX = 15
+
+#Buttons
+START_BUTTON = 5
+HOME_BUTTON = 6
+
+#Safety
+ESTOP = 17
+
+#LCD Control
+LCD_BL = 18
+LCD_CS = 8
+LCD_DIN = 10
+LCD_CLK = 11
+LCD_DC = 25
+LCD_RST = 27
+
+#defining inputs and outputs for each pin using the RPi.GPIO Library
+# Inputs
+GPIO.setup(START_BUTTON, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(HOME_BUTTON, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(ESTOP, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+# Outputs
+GPIO.setup(LCD_BL, GPIO.OUT)
+GPIO.setup(LCD_CS, GPIO.OUT)
+GPIO.setup(LCD_DC, GPIO.OUT)
+GPIO.setup(LCD_RST, GPIO.OUT)
+
+#testing the buttons
+#the buttons read as LOW when pressed because of it being a pull up resistor
+if GPIO.input(START_BUTTON) == GPIO.LOW:
+    print("Start button pressed")
+
+if GPIO.input(HOME_BUTTON) == GPIO.LOW:
+    print("Home button pressed")
